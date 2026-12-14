@@ -1,0 +1,40 @@
+\begin{abstract}
+A coordinatewise comparison with small primes leaves one possible ordered tuple in the nine-prime equation $3\varphi(N)=2(N+1)$. We close this case using only integer arithmetic.
+\end{abstract}
+\section{A monotone comparison}
+\begin{theorem}
+Let $N$ be a product of nine distinct primes at least five, with prime support $S$. If
+\[
+ S\cap\{5,7,37,1297\}=\{1297\},
+\]
+then $3\varphi(N)\ne 2(N+1)$.
+\end{theorem}
+\begin{proof}
+Suppose equality holds. No $p,q\in S$ satisfy $p\mid q-1$, since reducing the two sides modulo $p$ would yield $0\equiv2\pmod p$. In particular $11$ and $23$ cannot both occur.
+
+Remove 1297 and order the remaining primes as $x_1<\cdots<x_8$. With
+\[
+ D(x)=1944\prod_{i=1}^8(x_i-1)-1297\prod_{i=1}^8 x_i
+\]
+the equation becomes $D(x)=1$. If $u_i\le x_i$ and $u_i>1$, then
+\[
+ \frac{D(x)}{\prod x_i}
+ =1944\prod(1-1/x_i)-1297
+ \ge\frac{D(u)}{\prod u_i}.
+\]
+Thus any lower vector $u$ with $D(u)>1$ excludes $x$.
+
+If 11 is absent, $u=(13,17,19,23,29,31,37,41)$ is a lower vector with $D(u)=7958427380873$. Consequently 11 occurs and 23 does not.
+
+Now 37 is forbidden. If $x_8\ge47$ we may take
+\[
+ u=(11,13,17,19,29,31,41,47),\qquad D(u)=59079867391 .
+\]
+Therefore all eight primes must be less than 47. After the exclusions exactly eight candidates remain. They form the vector
+\[
+ x=(11,13,17,19,29,31,41,43),
+ \qquad D(x)=-138067687621.
+\]
+This is incompatible with $D(x)=1$.
+\end{proof}
+\noindent\textit{Verification.} The formal theorem is \texttt{main\_result} in \texttt{Proof.lean}. An independent check in \texttt{audit.py} removes fixed factors and enumerates possible residual products.
